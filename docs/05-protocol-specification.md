@@ -110,6 +110,11 @@ sequenceDiagram
     P4-->>P1: 0x05 ACK
     P1->>P4: 0x08 CHUNK_STORE (Rebalanced Replicas)
     P4-->>P1: 0x05 ACK
+```
+
+### 5.2 Group Chat with Packet Loss Recovery Sequence
+
+```mermaid
 
 
 sequenceDiagram
@@ -124,6 +129,11 @@ sequenceDiagram
     P1->>P2: 0x06 CHAT (ChatSeq=2, Flags=IS_RETX)
     P2-->>P1: 0x05 ACK (AckNum=2)
     Note over P2: Delivers ChatSeq=2 then ChatSeq=3 in order
+```
+
+### 5.3 Multi-Source Download & Failover Sequence
+
+```mermaid
 
 sequenceDiagram
     participant P1 as Downloader (P1)

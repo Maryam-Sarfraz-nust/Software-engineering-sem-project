@@ -1,47 +1,42 @@
-# PeerLink — Decentralized UDP-Based P2P Group Communication & File-Sharing System
+# PeerLink
 
-**Course:** Computer Networks & Software Engineering (EC-360)  
-**Repository:** `Maryam-Sarfraz-nust/Software-engineering-sem-project`
+PeerLink is a serverless peer-to-peer group chat and file-sharing program written in C++17 over UDP. It is the group project for EC-360 Software Engineering (Computer Networks & Software Engineering).
 
----
+## Team
 
-## 1. Project Overview
+| Member | GitHub | Focus |
+|---|---|---|
+| Mariam Mukhtiar | `MariamMukhtiar` | Membership, discovery and group chat |
+| Maryam Sarfraz | `Maryam-Sarfraz-nust` | Reliable UDP transport, protocol and testing |
+| Faryal Malik | | Distributed storage, multi-source download and fault tolerance |
 
-**PeerLink** is a decentralized, multi-party peer-to-peer (P2P) group communication and distributed file-sharing application built directly on top of **UDP** with **no central server or central storage**.
+## Scrum roles by sprint
 
-Because UDP is connectionless and unreliable, PeerLink implements an application-layer reliability, ordering, and fault-tolerance protocol to support at least **4 concurrent peers** communicating and sharing files in real time.
+| Sprint | Dates | Product Owner | Scrum Master | Developers |
+|---|---|---|---|---|
+| 1 Requirements | 30 Nov – 6 Dec | Mariam | Maryam | all three |
+| 2 Design | 7 – 13 Dec | Maryam | Faryal | all three |
+| 3 Core features | 14 – 20 Dec | Faryal | Mariam | all three |
+| 4 Storage and release | 21 – 27 Dec | Mariam | Maryam | all three |
 
-### Core Capabilities
-* **Serverless Peer Discovery & Membership:** Peers discover each other via LAN broadcast/multicast or an optional initial bootstrap peer (not required post-join), maintain an active peer table, and detect joins, graceful leaves, and crashes via heartbeats.
-* **Ordered & Duplicate-Free Group Chat:** Real-time group messaging where messages from each sender are delivered in order without duplicates despite packet loss or reordering.
-* **Reliable Data Transfer over UDP:** Custom sequence numbers, acknowledgments (`ACK`), timeouts, and retransmissions providing TCP-like reliability (excluding congestion control).
-* **Distributed Chunked File Storage:** Each participant shares at least two files ($\ge 2\text{ MB}$ each). Files are split into fixed-size chunks distributed across peers so no single peer stores a complete file, with every chunk replicated across **at least two peers**.
-* **Dynamic Join & Chunk Rebalancing:** Newly joining peers receive the active file/chunk metadata catalog and take over their share of chunk storage.
-* **Parallel Multi-Source Download & Fault Tolerance:** Peers download chunks from at least two peers in parallel, verify file integrity, and seamlessly fail over to another replica if a source peer leaves or crashes mid-transfer.
+Sprint 3 ends on Sunday 20 Dec, as proposed on 18 Dec. This is not yet confirmed by the team.
 
----
+## Repository layout
 
-## 2. Team Members & Scrum Roles
+- `app/` – the PeerLink program (`peer.cpp`, `src/protocol/`, `tests/`)
+- `app/tests/acceptance-checklist.md` – test runs for each story
+- `docs/` – project plan, requirements, backlog, architecture, protocol specification, test plan and release notes
 
-| Member | GitHub / ClickUp Handle | Scrum Role | Primary Focus |
-| :--- | :--- | :--- | :--- |
-| **Maryam Sarfraz** | `@Maryam-Sarfraz-nust` | Scrum Master & Developer | Sprint coordination, PR reviews/releases, Project Plan (`EN-02`), Requirements (`EN-04`), core protocol & networking |
-| **Mariam Mukhtiar** | `@Mariam Mukhtiar` | Product Owner / Developer | Backlog setup (`EN-01`), prioritization, protocol & distributed storage modules |
-| **Faryal Malik** | `@Faryal Malik` | Developer / QA | Group chat ordering, fault-tolerance testing, benchmarking & documentation |
+## Building (Linux / WSL)
 
----
+```
+cd app
+g++ -std=c++17 -Wall -Wextra -Wpedantic peer.cpp src/protocol/header.cpp -o peer
+```
 
-## 3. Repository Structure
+## Links
 
-```text
-Software-engineering-sem-project/
-├── clickup/
-│   └── backlog.csv               # Product & sprint backlog imported into ClickUp
-├── docs/
-│   ├── 00-project-plan.md        # SDLC methodology, Scrum workflow, Sprint schedule, DoR & DoD
-│   ├── 01-protocol-spec.md       # Custom UDP application-layer wire protocol specification
-│   ├── 02-requirements.md        # Functional & Non-Functional Requirements, Constraints, Trade-offs
-│   └── 03-architecture-design.md # High-Level (HLD) & Low-Level (LLD) design diagrams
-├── src/                          # PeerLink source code (networking, protocol, storage, CLI/UI)
-├── tests/                        # Unit & integration tests (packet loss, churn, multi-peer tests)
-└── README.md                     # Project overview, setup, and usage guide
+- Repository: https://github.com/Maryam-Sarfraz-nust/Software-engineering-sem-project
+- Protocol specification: https://github.com/Maryam-Sarfraz-nust/Software-engineering-sem-project/blob/main/docs/05-protocol-specification.md
+- Sprint 3 PR (#8, merged): https://github.com/Maryam-Sarfraz-nust/Software-engineering-sem-project/pull/8
+- ClickUp Scrum Records: https://app.clickup.com/1100370000022689/docs/z8rzdfj351-538

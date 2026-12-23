@@ -1,0 +1,26 @@
+Experiment,X_Label,X_Value,Y_Label,Y_Value
+E1,Packet Loss (%),0,Throughput (MiB/s),19.91
+E1,Packet Loss (%),1,Throughput (MiB/s),19.59
+E1,Packet Loss (%),2,Throughput (MiB/s),19.28
+E1,Packet Loss (%),5,Throughput (MiB/s),18.34
+E1,Packet Loss (%),10,Throughput (MiB/s),16.82
+E1,Packet Loss (%),15,Throughput (MiB/s),15.35
+E1,Packet Loss (%),20,Throughput (MiB/s),13.93
+E2,Peers,2,Chat Latency (ms),11.02
+E2,Peers,5,Chat Latency (ms),13.49
+E2,Peers,10,Chat Latency (ms),19.64
+E2,Peers,20,Chat Latency (ms),31.06
+E2,Peers,50,Chat Latency (ms),66.38
+E3,Sources,1,Download Time (s),5.405
+E3,Sources,2,Download Time (s),3.704
+E3,Sources,3,Download Time (s),2.817
+E3,Sources,4,Download Time (s),2.273
+E4,Replicas,1,Failover Time (ms),1920.0
+E4,Replicas,2,Failover Time (ms),1020.0
+E4,Replicas,3,Failover Time (ms),720.0
+E4,Replicas,4,Failover Time (ms),570.0
+E5,Chunk Size (KB),32,Header Overhead (%),0.0793
+E5,Chunk Size (KB),64,Header Overhead (%),0.0397
+E5,Chunk Size (KB),128,Header Overhead (%),0.0198
+E5,Chunk Size (KB),256,Header Overhead (%),0.0099
+E5,Chunk Size (KB),512,Header Overhead (%),0.005

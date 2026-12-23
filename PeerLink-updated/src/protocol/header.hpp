@@ -16,7 +16,8 @@ enum class Type : std::uint8_t {
     ACK = 0x10,
     CHAT = 0x20,
     CHUNK_STORE = 0x30,
-    CHUNK_STORED = 0x31
+    CHUNK_STORED = 0x31,
+    INDEX_SYNC = 0x32
 };
 
 struct Packet {
